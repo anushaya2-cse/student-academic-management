@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Academic Management Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Student Academic Management Portal</h1>
+        <p class="subtitle">Track assignments, exams, deadlines, timetables, and progress in one place</p>
+      </div>
+      <nav class="nav-links">
+        <a href="#tasks">Tasks & Deadlines</a>
+        <a href="#exams">Exams</a>
+        <a href="#timetable">Timetable</a>
+        <a href="#progress">Progress</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="progress" class="card progress-section">
+      <div class="progress-header">
+        <div>
+          <h2>Academic Progress</h2>
+          <p id="progressSummary" class="muted">0 of 0 assignments and project milestones completed (0%)</p>
+        </div>
+        <button id="resetDemoBtn" type="button" class="btn btn-secondary">Reset Sample Data</button>
+      </div>
+      <div class="progress-bar-track">
+        <div id="progressBarFill" class="progress-bar-fill" style="width: 0%;"></div>
+      </div>
+    </section>
+
+    <section id="tasks" class="card">
+      <h2>Assignments & Project Deadlines</h2>
+      <form id="taskForm" class="form-grid">
+        <input type="text" id="taskTitle" placeholder="Assignment or project title" required />
+        <input type="text" id="taskSubject" placeholder="Subject / Course (e.g., DBMS)" required />
+        <select id="taskType">
+          <option value="Assignment">Assignment</option>
+          <option value="Project Deadline">Project Deadline</option>
+        </select>
+        <input type="date" id="taskDueDate" required />
+        <button type="submit" class="btn btn-primary">Add Item</button>
+      </form>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+        <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+
+      <ul id="taskList" class="item-list"></ul>
+    </section>
+
+    <section id="exams" class="card">
+      <h2>Examination Schedule & Reminders</h2>
+      <form id="examForm" class="form-grid">
+        <input type="text" id="examSubject" placeholder="Exam subject (e.g., Discrete Maths)" required />
+        <input type="date" id="examDate" required />
+        <input type="time" id="examTime" required />
+        <input type="text" id="examRoom" placeholder="Hall / Room (optional)" />
+        <button type="submit" class="btn btn-primary">Add Exam</button>
+      </form>
+
+      <ul id="examList" class="item-list"></ul>
+    </section>
+
+    <section id="timetable" class="card">
+      <h2>Weekly Timetable</h2>
+      <form id="timetableForm" class="form-grid">
+        <select id="ttDay">
+          <option value="Monday">Monday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option>
+          <option value="Saturday">Saturday</option>
+        </select>
+        <input type="text" id="ttSlot" placeholder="Time slot (e.g., 09:00 - 10:00 AM)" required />
+        <input type="text" id="ttSubject" placeholder="Class / Lab name" required />
+        <input type="text" id="ttVenue" placeholder="Room / Lab (optional)" />
+        <button type="submit" class="btn btn-primary">Add Slot</button>
+      </form>
+
+      <div class="table-wrapper">
+        <table class="timetable-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Time Slot</th>
+              <th>Subject / Activity</th>
+              <th>Venue</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="timetableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Student Academic Management Portal • Data saved locally in your browser</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
